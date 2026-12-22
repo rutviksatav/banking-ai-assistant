@@ -1,0 +1,22 @@
+from fastapi import FastAPI
+
+from backend.app.api.v1.health import router as health_router
+from backend.app.core.config import settings
+
+
+def create_app() -> FastAPI:
+    application = FastAPI(
+        title=settings.app_name,
+        version=settings.app_version,
+        description="Open-source Agentic AI Banking Assistant",
+    )
+
+    application.include_router(
+        health_router,
+        prefix=settings.api_v1_prefix,
+    )
+
+    return application
+
+
+app = create_app()
