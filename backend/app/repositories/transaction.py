@@ -8,7 +8,13 @@ class TransactionRepository:
     def __init__(self, session: Session):
         self.session = session
 
-    def get_by_account_id(self, customer_id: int, account_id: int) -> list[Transaction]:
+    def get_by_account_id(
+        self,
+        customer_id: int,
+        account_id: int,
+        limit: int = 10,
+        offset: int = 0,
+    ) -> list[Transaction]:
 
         stmt = (
             select(Transaction)
@@ -21,6 +27,8 @@ class TransactionRepository:
                 Transaction.created_at.desc(),
                 Transaction.id.desc(),
             )
+            .limit(limit)
+            .offset(offset)
         )
 
         return list(self.session.scalars(stmt).all())
