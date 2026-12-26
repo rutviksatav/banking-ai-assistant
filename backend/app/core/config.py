@@ -16,6 +16,7 @@ class Settings(BaseSettings):
     groq_api_key: str = ""
     groq_model_id: str = "openai/gpt-oss-20b"
     banking_api_url: str = "http://127.0.0.1:8000/api/v1"
+    accounts_mcp_url: str = "http://127.0.0.1:8001/mcp"
 
 
 settings = Settings()
