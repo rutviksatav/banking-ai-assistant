@@ -1,84 +1,72 @@
 # Banking AI Assistant
 
-An open-source agentic AI banking assistant built with Python, FastAPI, Agno, MCP and PostgreSQL.
+An open-source agentic AI banking assistant built with Python,
+FastAPI, Agno, MCP and PostgreSQL.
 
-The project aims to demonstrate how an AI-powered banking assistant can evolve from a simple proof of concept into a secure, scalable, production-ready application.
+The goal is to learn and implement production-oriented AI engineering
+concepts by gradually building a banking customer support system.
 
-## Project Objectives
+## Architecture
 
-- Build a modular agentic AI application.
-- Implement domain-specific agents and MCP servers.
-- Integrate banking APIs with large language models.
-- Implement Retrieval-Augmented Generation (RAG).
-- Support persistent agent memory and conversation history.
-- Learn authentication, authorization, security, testing and observability.
-- Enable open-source collaboration.
+```mermaid
+flowchart LR
+    CLI[Chat CLI] <--> Agent[Agno Agent]
+    Agent <--> LLM[Groq LLM]
+    Agent <--> MCP[Accounts MCP Server]
+    MCP <--> API[FastAPI]
+    API --> Repo[Repositories]
+    Repo <--> DB[(PostgreSQL)]
+```
+
+See [Architecture Documentation](docs/architecture.md) for the
+detailed architecture, request lifecycle and database design.
+
+## Current Features
+
+- AI-powered banking assistant
+- Customer account retrieval
+- Account balance enquiries
+- Transaction history API
+- MCP-based tool integration
+- Persistent PostgreSQL database
+- Database migrations and synthetic data
+- Automated testing and continuous integration
 
 ## Technology Stack
 
 | Component | Technology |
 |---|---|
-| Programming language | Python 3.12 |
+| Language | Python 3.12 |
 | Backend | FastAPI |
 | Agent framework | Agno |
-| LLM provider | Groq |
-| MCP framework | FastMCP |
+| LLM | Groq |
+| MCP | FastMCP |
 | Database | PostgreSQL / Neon |
 | ORM | SQLAlchemy |
-| Database migrations | Alembic |
-| Database driver | Psycopg |
-| Validation | Pydantic |
+| Migrations | Alembic |
 | Testing | Pytest |
-| Linting and formatting | Ruff |
-| CI/CD | GitHub Actions |
-| Dependency management | pip and pip-tools |
-
-## Current Architecture
-
-```mermaid
-flowchart TD
-    U[Customer CLI] --> A[Accounts Agent - Agno]
-    A <--> L[Groq LLM]
-    A --> M[MCP Client]
-    M --> S[Accounts MCP Server]
-    S --> T[Banking Tools]
-    T --> F[FastAPI Banking APIs]
-    F --> R[SQLAlchemy Repositories]
-    R --> D[(PostgreSQL / Neon)]
-```
-
-## Current Features
-
-- Customer and account data management.
-- Account balance enquiries.
-- Transaction history and pagination.
-- Account ownership filtering.
-- Read-only banking APIs.
-- Agno agent integration.
-- MCP tool discovery and execution.
-- Persistent PostgreSQL storage.
-- Centralized exception handling.
-- Automated testing and CI checks.
-
-## Prerequisites
-
-- Python 3.12
-- Git
-- A PostgreSQL database or free Neon account
-- A Groq API key
-
-Docker is not required.
+| Code quality | Ruff |
+| CI | GitHub Actions |
 
 ## Getting Started
 
-### 1. Clone the repository
+### 1. Prerequisites
+
+- Python 3.12
+- Git
+- PostgreSQL database or a Neon account
+- Groq API key
+
+Docker is not required.
+
+### 2. Clone the repository
 
 ```bash
 git clone https://github.com/rutviksatav/banking-ai-assistant.git
 cd banking-ai-assistant
 ```
 
-### 2. Create a virtual environment
+### 3. Create a virtual environment
 
 ```bash
 python -m venv .venv
@@ -96,14 +84,13 @@ Windows PowerShell:
 .venv\Scripts\Activate.ps1
 ```
 
-### 3. Install dependencies
+### 4. Install dependencies
 
 ```bash
-python -m pip install --upgrade pip
 python -m pip install -r requirements-dev.txt
 ```
 
-### 4. Configure the environment
+### 5. Configure environment variables
 
 macOS / Linux:
 
@@ -117,59 +104,45 @@ Windows PowerShell:
 Copy-Item .env.example .env
 ```
 
-Configure the following variables in `.env`:
+Configure the following values in `.env`:
 
-```dotenv
-DATABASE_URL=postgresql+psycopg://username:password@hostname/database
-GROQ_API_KEY=your_api_key
-GROQ_MODEL_ID=openai/gpt-oss-20b
-BANKING_API_URL=http://127.0.0.1:8000/api/v1
-ACCOUNTS_MCP_URL=http://127.0.0.1:8001/mcp
+| Variable | Description |
+|---|---|
+| DATABASE_URL | PostgreSQL connection string |
+| GROQ_API_KEY | Your Groq API key |
+| GROQ_MODEL_ID | Groq model identifier |
+| DEMO_CUSTOMER_ID | Synthetic customer identity |
+
+For a hosted PostgreSQL database, use [Neon](https://neon.tech/).
+
+Use your own isolated development database and credentials.
+
+Example Neon connection string:
+
+```text
+postgresql+psycopg://USER:PASSWORD@HOST/DBNAME?sslmode=require
 ```
 
-Never commit `.env` or real credentials.
+Preserve any additional connection parameters provided by Neon.
 
-### 5. Configure PostgreSQL
+Get a Groq API key from [Groq Console](https://console.groq.com/).
 
-Choose one of the following options.
+Never commit your `.env` file.
 
-**Option A: Neon PostgreSQL (recommended for easy onboarding)**
-
-1. Create a free account at https://console.neon.tech/.
-2. Create a PostgreSQL project.
-3. Create an isolated development branch or database.
-4. Copy the direct database connection string.
-5. Replace `postgresql://` with `postgresql+psycopg://`.
-6. Preserve the supplied SSL connection parameters.
-7. Set the connection string as `DATABASE_URL` in `.env`.
-
-**Option B: Native PostgreSQL**
-
-Install PostgreSQL on your operating system, create a dedicated database and user, and configure the corresponding connection string.
-
-Each developer should use an isolated development database.
-
-### 6. Configure Groq
-
-Create an API key at https://console.groq.com/keys and configure `GROQ_API_KEY` in `.env`.
-
-### 7. Run database migrations
+### 6. Initialize the database
 
 ```bash
-alembic upgrade head
+python -m backend.scripts.setup_db
 ```
 
-### 8. Seed synthetic banking data
-
-```bash
-python -m backend.scripts.seed_data
-```
+This applies database migrations and inserts synthetic banking data.
 
 ## Running the Application
 
-Open three terminals in the project root and activate the virtual environment in each.
+Open three terminals from the repository root.
+Activate the virtual environment in each terminal.
 
-### Terminal 1 — FastAPI backend
+### Terminal 1 - Banking API
 
 ```bash
 python -m uvicorn backend.app.main:app --reload
@@ -177,7 +150,7 @@ python -m uvicorn backend.app.main:app --reload
 
 Swagger UI: http://127.0.0.1:8000/docs
 
-### Terminal 2 — Accounts MCP server
+### Terminal 2 - Accounts MCP Server
 
 ```bash
 python -m backend.app.mcp_servers.accounts.server
@@ -185,100 +158,105 @@ python -m backend.app.mcp_servers.accounts.server
 
 MCP endpoint: http://127.0.0.1:8001/mcp
 
-### Terminal 3 — Banking AI agent
+### Terminal 3 - AI Assistant
 
 ```bash
-python -m backend.scripts.test_agent
+python -m backend.scripts.chat
 ```
 
-Example queries:
+Example questions:
 
+- What bank accounts do I have?
 - What is my savings account balance?
-- What is my total account balance?
-- What accounts do I have?
+- What is my current account balance?
 
-## Banking REST APIs
+Type `exit` to close the assistant.
 
-The backend provides read-only banking endpoints for retrieving customer accounts, balances and transaction history.
+Stop the API and MCP servers using Ctrl+C.
 
-| Method | Endpoint | Description |
-|---|---|---|
-| GET | `/api/v1/accounts` | List customer accounts |
-| GET | `/api/v1/accounts/{account_number}/balance` | Retrieve account balance |
-| GET | `/api/v1/accounts/{account_number}/transactions` | Retrieve transaction history |
+## Project Structure
 
-### API Features
-
-- SQLAlchemy repository pattern.
-- FastAPI dependency injection.
-- Pydantic response validation.
-- Account ownership filtering.
-- Transaction pagination.
-- Centralized exception handling.
-- Automated API testing.
+```text
+banking-ai-assistant/
+├── .github/             # GitHub Actions
+├── backend/
+│   ├── app/
+│   │   ├── agents/      # AI agents
+│   │   ├── api/         # REST APIs
+│   │   ├── core/        # Shared configuration
+│   │   ├── mcp_servers/ # MCP servers and tools
+│   │   ├── models/      # Database models
+│   │   ├── repositories/# Database queries
+│   │   └── schemas/     # Data validation
+│   ├── scripts/         # Developer utilities
+│   └── tests/           # Automated tests
+├── docs/                # Architecture documentation
+├── migrations/          # Database migrations
+├── .env.example
+├── pyproject.toml
+├── requirements.in
+├── requirements.txt
+└── README.md
+```
 
 ## Testing
 
-Run all automated tests:
+Run automated tests:
 
 ```bash
-pytest -v
+python -m pytest
 ```
 
-Test the running MCP server:
+Check code quality:
 
 ```bash
-python -m backend.scripts.test_mcp
-```
-
-Run code quality checks:
-
-```bash
-ruff check .
-ruff format --check .
+python -m ruff check .
+python -m ruff format --check .
 python -m pip check
 ```
 
-## Development Roadmap
+Manually verify MCP connectivity while both servers are running:
 
-- [x] Backend and repository foundation
+```bash
+python -m backend.scripts.check_mcp
+```
+
+Automated tests do not require live Groq or PostgreSQL credentials.
+
+## Roadmap
+
+- [x] Backend foundation
 - [x] PostgreSQL database foundation
 - [x] Banking REST APIs
-- [x] Agno agent foundation
-- [x] Accounts MCP server integration
-- [x] Docker-independent development
+- [x] Agno Accounts Agent
+- [x] Accounts MCP Server
 - [ ] Authentication and authorization
-- [ ] RAG and pgvector integration
-- [ ] ML-based query classification
+- [ ] Retrieval-Augmented Generation (RAG)
+- [ ] ML-based intent classification
 - [ ] Multi-agent orchestration
-- [ ] Persistent agent memory and sessions
-- [ ] Banking service workflows and frontend
-- [ ] Observability and agent evaluation
+- [ ] Agent memory and caching
+- [ ] Frontend
+- [ ] Observability and evaluation
 - [ ] Security hardening
-
-## Planned Persistence Architecture
-
-PostgreSQL will serve as the primary persistence layer for:
-
-- Structured banking records.
-- Semi-structured JSONB data.
-- Agent sessions and conversation history.
-- Agent memory and shared state.
-- Document metadata and extracted text.
-- Vector embeddings using pgvector.
-
-These additional persistence capabilities will be implemented in future development phases.
+- [ ] Production deployment
 
 ## Security Notice
 
-The current proof of concept uses synthetic banking data and a simulated customer identity.
+This is a development-only learning project.
 
-Real authentication and authorization are not yet implemented. Do not expose this application publicly or use real customer data.
+It uses synthetic banking data and a simulated customer identity.
+Real authentication is not yet implemented.
+
+Do not use real customer information or expose the application
+to the public internet.
 
 ## Contributing
 
-Contributions are welcome. Please refer to [CONTRIBUTING.md](CONTRIBUTING.md) for development guidelines.
+Contributions are welcome.
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for development guidelines.
 
 ## License
 
-This project is licensed under the Apache License 2.0. See [LICENSE](LICENSE) for details.
+Apache License 2.0.
+See [LICENSE](LICENSE).

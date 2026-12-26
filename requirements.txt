@@ -167,6 +167,7 @@ pycparser==3.12
     # via cffi
 pydantic==2.14.4
     # via
+    #   -r requirements.in
     #   agno
     #   fastapi
     #   fastmcp-slim

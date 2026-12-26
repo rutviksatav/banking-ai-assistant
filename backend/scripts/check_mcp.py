@@ -2,9 +2,11 @@ import asyncio
 
 from fastmcp import Client
 
+from backend.app.core.config import settings
+
 
 async def main():
-    async with Client("http://127.0.0.1:8001/mcp") as client:
+    async with Client(settings.accounts_mcp_url) as client:
         tools = await client.list_tools()
 
         print("\n--- Available Tools ---")
