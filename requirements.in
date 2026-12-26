@@ -4,6 +4,7 @@ pydantic-settings
 sqlalchemy
 psycopg[binary]
 alembic
-agno
+agno[mcp]
 groq
 httpx
+fastmcp
