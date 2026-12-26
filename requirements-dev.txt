@@ -4,6 +4,14 @@
 #
 #    pip-compile requirements-dev.in
 #
+agno==3.3.6
+    # via
+    #   -c requirements.txt
+    #   -r requirements.in
+agnoctl==0.2.1
+    # via
+    #   -c requirements.txt
+    #   agno
 alembic==1.20.1
     # via
     #   -c requirements.txt
@@ -12,6 +20,7 @@ annotated-doc==0.0.7
     # via
     #   -c requirements.txt
     #   fastapi
+    #   typer
 annotated-types==0.8.0
     # via
     #   -c requirements.txt
@@ -20,29 +29,64 @@ anyio==4.16.0
     # via
     #   -c requirements.txt
     #   fastapi
+    #   groq
     #   httpx
     #   starlette
 certifi==2026.11.20
     # via
+    #   -c requirements.txt
     #   httpcore
     #   httpx
 click==8.5.1
     # via
     #   -c requirements.txt
     #   uvicorn
+distro==1.9.0
+    # via
+    #   -c requirements.txt
+    #   groq
+docstring-parser==0.18.0
+    # via
+    #   -c requirements.txt
+    #   agno
 fastapi==0.168.4
+    # via
+    #   -c requirements.txt
+    #   -r requirements.in
+groq==1.7.0
     # via
     #   -c requirements.txt
     #   -r requirements.in
 h11==0.16.0
     # via
     #   -c requirements.txt
+    #   agno
     #   httpcore
     #   uvicorn
+h2==4.4.1
+    # via
+    #   -c requirements.txt
+    #   httpx
+hpack==4.2.0
+    # via
+    #   -c requirements.txt
+    #   h2
 httpcore==1.0.9
-    # via httpx
-httpx==0.29.0
-    # via -r requirements-dev.in
+    # via
+    #   -c requirements.txt
+    #   httpx
+httpx[http2]==0.29.0
+    # via
+    #   -c requirements.txt
+    #   -r requirements-dev.in
+    #   -r requirements.in
+    #   agno
+    #   agnoctl
+    #   groq
+hyperframe==6.2.1
+    # via
+    #   -c requirements.txt
+    #   h2
 idna==3.22
     # via
     #   -c requirements.txt
@@ -54,18 +98,33 @@ mako==1.4.3
     # via
     #   -c requirements.txt
     #   alembic
+markdown-it-py==4.4.0
+    # via
+    #   -c requirements.txt
+    #   rich
 markupsafe==3.0.4
     # via
     #   -c requirements.txt
     #   mako
+mdurl==0.1.2
+    # via
+    #   -c requirements.txt
+    #   markdown-it-py
 opentelemetry-api==1.46.2
     # via
     #   -c requirements.txt
     #   fastapi
 packaging==26.4
-    # via pytest
+    # via
+    #   -c requirements.txt
+    #   agno
+    #   pytest
 pluggy==1.7.0
     # via pytest
+prompt-toolkit==3.0.53
+    # via
+    #   -c requirements.txt
+    #   questionary
 psycopg[binary]==3.3.10
     # via
     #   -c requirements.txt
@@ -77,8 +136,11 @@ psycopg-binary==3.3.10
 pydantic==2.14.4
     # via
     #   -c requirements.txt
+    #   agno
     #   fastapi
+    #   groq
     #   pydantic-settings
+    #   typer
 pydantic-core==2.50.5
     # via
     #   -c requirements.txt
@@ -87,16 +149,42 @@ pydantic-settings==2.16.4
     # via
     #   -c requirements.txt
     #   -r requirements.in
-pygments==2.21.0
-    # via pytest
+    #   agno
+pygments==2.21.1
+    # via
+    #   -c requirements.txt
+    #   pytest
+    #   rich
 pytest==9.2.0
     # via -r requirements-dev.in
 python-dotenv==1.2.4
     # via
     #   -c requirements.txt
     #   pydantic-settings
+pyyaml==6.0.5
+    # via
+    #   -c requirements.txt
+    #   agno
+questionary==2.1.1
+    # via
+    #   -c requirements.txt
+    #   agnoctl
+rich==15.0.0
+    # via
+    #   -c requirements.txt
+    #   agno
+    #   agnoctl
+    #   typer
 ruff==0.17.8
     # via -r requirements-dev.in
+shellingham==1.5.4
+    # via
+    #   -c requirements.txt
+    #   typer
+sniffio==1.3.1
+    # via
+    #   -c requirements.txt
+    #   groq
 sqlalchemy==2.1.10
     # via
     #   -c requirements.txt
@@ -106,12 +194,18 @@ starlette==1.11.2
     # via
     #   -c requirements.txt
     #   fastapi
+typer==0.29.5
+    # via
+    #   -c requirements.txt
+    #   agnoctl
 typing-extensions==4.16.0
     # via
     #   -c requirements.txt
+    #   agno
     #   alembic
     #   anyio
     #   fastapi
+    #   groq
     #   opentelemetry-api
     #   psycopg
     #   pydantic
@@ -130,3 +224,7 @@ uvicorn==0.58.0
     # via
     #   -c requirements.txt
     #   -r requirements.in
+wcwidth==0.9.6
+    # via
+    #   -c requirements.txt
+    #   prompt-toolkit

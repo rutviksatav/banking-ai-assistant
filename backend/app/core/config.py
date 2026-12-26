@@ -13,6 +13,9 @@ class Settings(BaseSettings):
         env_file_encoding="utf-8",
         extra="ignore",
     )
+    groq_api_key: str = ""
+    groq_model_id: str = "openai/gpt-oss-20b"
+    banking_api_url: str = "http://127.0.0.1:8000/api/v1"
 
 
 settings = Settings()
