@@ -4,8 +4,12 @@ from backend.app.mcp_servers.accounts.tools import (
     get_account_balance,
     get_accounts,
 )
+from backend.app.mcp_servers.auth import JWTTokenVerifier
 
-mcp = FastMCP("Accounts MCP Server")
+mcp = FastMCP(
+    "Accounts MCP Server",
+    auth=JWTTokenVerifier(),
+)
 
 mcp.tool(get_accounts)
 mcp.tool(get_account_balance)

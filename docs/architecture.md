@@ -253,3 +253,38 @@ manual smoke tests.
 | Observability and evaluation | Planned |
 | Security hardening | Planned |
 | Production deployment | Planned |
+
+## Authentication Architecture
+
+The application uses stateless JWT authentication.
+
+Credential flow:
+
+    CLI Login
+        -> FastAPI Authentication API
+        -> AuthenticationService
+        -> UserRepository
+        -> PostgreSQL
+
+Authenticated request flow:
+
+    CLI Chat
+        -> Agno Accounts Agent / MCPTools
+        -> Authenticated Accounts MCP Server
+        -> Protected Banking REST APIs
+        -> Repositories
+        -> PostgreSQL
+
+The MCP transport validates JWT signatures and claims.
+FastAPI independently validates the token, active user,
+customer role and account ownership.
+
+Credentials remain outside the LLM context.
+
+Authentication dependencies:
+
+- PyJWT
+- pwdlib with Argon2id
+
+No external identity provider, refresh token tables,
+or authentication session tables are required for the MVP.

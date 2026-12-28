@@ -9,3 +9,5 @@ agno[mcp]
 groq
 httpx
 fastmcp
+PyJWT
+pwdlib[argon2]
