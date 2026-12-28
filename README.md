@@ -260,3 +260,32 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for development guidelines.
 
 Apache License 2.0.
 See [LICENSE](LICENSE).
+
+## Authentication and Authorization
+
+The application uses simple JWT-based authentication.
+
+- Password hashing with Argon2id.
+- Short-lived JWT access tokens.
+- Role-based authorization.
+- Customer-level account ownership validation.
+- Authenticated MCP communication.
+
+### Create a demo user
+
+After applying the database migrations, configure a strong,
+unique JWT_SECRET_KEY in your local .env file.
+
+Run:
+
+    python -m backend.scripts.create_demo_user
+
+Start FastAPI, the Accounts MCP Server, and the CLI chat.
+The CLI prompts for credentials before connecting to the agent.
+
+Authentication tokens are propagated through HTTP headers
+and are not included in LLM prompts or tool arguments.
+
+This authentication implementation is intended for local
+development with synthetic banking data. Production identity
+management, TLS, rate limiting and token revocation are deferred.

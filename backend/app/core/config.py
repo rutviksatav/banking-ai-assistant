@@ -22,7 +22,10 @@ class Settings(BaseSettings):
     banking_api_url: str = "http://127.0.0.1:8000/api/v1"
     accounts_mcp_url: str = "http://127.0.0.1:8001/mcp"
 
-    demo_customer_id: int = Field(default=1, gt=0)
+    jwt_secret_key: str = ""
+    jwt_issuer: str = "banking-ai-assistant"
+    jwt_audience: str = "banking-api"
+    access_token_expire_minutes: int = Field(default=15, gt=0)
 
 
 settings = Settings()

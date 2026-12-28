@@ -29,6 +29,10 @@ anyio==4.16.0
     #   sse-starlette
     #   starlette
     #   watchfiles
+argon2-cffi==25.1.0
+    # via pwdlib
+argon2-cffi-bindings==26.2.0
+    # via argon2-cffi
 attrs==26.1.0
     # via
     #   cyclopts
@@ -47,7 +51,9 @@ certifi==2026.11.20
     #   httpcore
     #   httpx
 cffi==2.1.1
-    # via cryptography
+    # via
+    #   argon2-cffi-bindings
+    #   cryptography
 click==8.5.1
     # via uvicorn
 cryptography==51.0.1
@@ -161,6 +167,8 @@ psycopg[binary]==3.3.10
     # via -r requirements.in
 psycopg-binary==3.3.10
     # via psycopg
+pwdlib[argon2]==0.4.2
+    # via -r requirements.in
 py-key-value-aio[filetree,memory]==0.5.0
     # via fastmcp-slim
 pycparser==3.12
@@ -189,7 +197,9 @@ pygments==2.21.1
     #   rich
     #   rich-rst
 pyjwt[crypto]==2.15.1
-    # via mcp
+    # via
+    #   -r requirements.in
+    #   mcp
 pyperclip==1.11.0
     # via fastmcp-slim
 python-dotenv==1.2.4

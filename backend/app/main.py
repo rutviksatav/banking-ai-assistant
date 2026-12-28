@@ -1,6 +1,7 @@
 from fastapi import FastAPI
 
 from backend.app.api.v1.accounts import router as accounts_router
+from backend.app.api.v1.auth import router as auth_router
 from backend.app.api.v1.health import router as health_router
 from backend.app.core.config import settings
 from backend.app.core.exceptions import register_exception_handlers
@@ -22,6 +23,11 @@ def create_app() -> FastAPI:
 
     application.include_router(
         accounts_router,
+        prefix=settings.api_v1_prefix,
+    )
+
+    application.include_router(
+        auth_router,
         prefix=settings.api_v1_prefix,
     )
 
